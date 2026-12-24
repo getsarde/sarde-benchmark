@@ -1,0 +1,5 @@
+# Converted MDN pages and build output. See README.md.
+/mdn/
+/site/content/*/
+/site/dist/
+/site/.cache/

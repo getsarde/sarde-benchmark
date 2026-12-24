@@ -1,0 +1,83 @@
+name: Build and deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      sarde_ref:
+        description: Branch, tag or commit of getsarde/sarde to test
+        default: main
+      max_pages:
+        description: Maximum number of MDN pages
+        default: "10000"
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  # Pinned so that scores from different runs can be compared.
+  MDN_COMMIT: bf3ae29c839071db41d54ba917e01b5571a809fc
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: getsarde/sarde
+          ref: ${{ inputs.sarde_ref }}
+          path: sarde-src
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+          cache-dependency-path: sarde-src/go.sum
+
+      - name: Build Sarde from source
+        run: go -C sarde-src build -o "$RUNNER_TEMP/sarde" ./cmd/sarde
+
+      - name: Fetch the MDN source
+        run: |
+          git init -q mdn && cd mdn
+          git remote add origin https://github.com/mdn/content.git
+          git sparse-checkout set --no-cone '/files/en-us/**/*.md'
+          git fetch -q --depth 1 --filter=blob:none origin "$MDN_COMMIT"
+          git checkout -q FETCH_HEAD
+
+      - name: Convert the pages
+        env:
+          MAX_PAGES: ${{ inputs.max_pages }}
+        run: go run ./convert -mdn mdn -max "$MAX_PAGES"
+
+      - name: Build the site
+        run: |
+          "$RUNNER_TEMP/sarde" build site | tail -n 5
+          du -sh site/dist
+
+      - name: Score the search
+        run: |
+          node --max-old-space-size=8192 score/score.mjs site/dist | tee score.txt
+          { echo '```'; cat score.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

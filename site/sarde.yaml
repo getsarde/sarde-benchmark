@@ -1,0 +1,38 @@
+site:
+  title: Sarde Search Benchmark
+  description: A large site built from MDN Web Docs content to test Sarde's search
+  url: https://getsarde.github.io
+
+build:
+  base_path: /sarde-benchmark/
+
+# The pages are copies of MDN pages: keep them out of search engines.
+head:
+  tags:
+    - tag: meta
+      attrs:
+        name: robots
+        content: noindex
+
+footer:
+  text: "Not affiliated with or endorsed by Mozilla or MDN."
+
+# No docs layout: its sidebar would repeat every page of a collection on
+# every page.
+collections:
+  javascript: { layout: default, paginate: 50 }
+  http: { layout: default, paginate: 50 }
+  css: { layout: default, paginate: 50 }
+  html: { layout: default, paginate: 50 }
+  accessibility: { layout: default, paginate: 50 }
+  svg: { layout: default, paginate: 50 }
+  security: { layout: default, paginate: 50 }
+  web-api: { layout: default, paginate: 50 }
+
+plugins:
+  disabled:
+    - social_cards
+
+link_validation:
+  on_broken: warn
+  on_broken_anchor: ignore

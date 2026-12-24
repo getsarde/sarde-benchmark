@@ -1,0 +1,37 @@
+{{- /* Attribution for a page converted from MDN. It is here, outside the page
+content, so that its words are not in the search index of every page. */ -}}
+{{ with .Page }}{{ with index .Params "mdn_url" }}
+<p style="max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; font-size: 0.875rem;">
+  <a href="{{ . }}">{{ $.Page.Title }}</a> by Mozilla Contributors, licensed under
+  <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.
+  Modified: converted for Sarde, with macros and links simplified and images,
+  live samples and compatibility tables removed.
+</p>
+{{ end }}{{ end }}
+<footer class="sarde-footer">
+  <div class="sarde-footer-inner">
+    {{ if or .Site.Config.Footer.Links .Site.Config.Social }}
+    <div class="sarde-footer-top">
+      {{ if .Site.Config.Footer.Links }}
+      <nav class="sarde-footer-links" aria-label="{{ t "nav.footer" }}">
+        {{ range .Site.Config.Footer.Links }}
+        <a href="{{ if .External }}{{ .URL }}{{ else }}{{ relURL .URL }}{{ end }}"{{ if .External }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Label }}{{ if .External }}<span class="sr-only"> {{ t "nav.opens_new_tab" }}</span>{{ end }}</a>
+        {{ end }}
+      </nav>
+      {{ end }}
+      {{ component "Social" . }}
+    </div>
+    {{ end }}
+    <div class="sarde-footer-bottom">
+      {{ if .Site.Config.Footer.Text }}
+      <span class="sarde-footer-text">{{ .Site.Config.Footer.Text }}</span>
+      <span class="sarde-footer-sep" aria-hidden="true"></span>
+      {{ end }}
+      <span>&copy; {{ now.Year }} {{ .Site.Title | markdownify }}</span>
+      {{ if boolVal .Site.Config.Footer.Credits true }}
+      <span class="sarde-footer-sep" aria-hidden="true"></span>
+      <span class="sarde-credits">Made with <a href="https://getsarde.github.io/sarde/" rel="noopener">Sarde</a></span>
+      {{ end }}
+    </div>
+  </div>
+</footer>
