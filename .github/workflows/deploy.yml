@@ -5,7 +5,7 @@ on:
     inputs:
       sarde_ref:
         description: Branch, tag or commit of getsarde/sarde to test
-        default: main
+        default: v1.11.0
       max_pages:
         description: Maximum number of MDN pages
         default: "10000"
@@ -18,6 +18,12 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+# Named, bash also sets pipefail: a build or a score that fails stops the run,
+# though its output goes through tail or tee.
+defaults:
+  run:
+    shell: bash
 
 env:
   # Pinned so that scores from different runs can be compared.

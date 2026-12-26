@@ -1,13 +1,22 @@
-{{- /* Attribution for a page converted from MDN. It is here, outside the page
-content, so that its words are not in the search index of every page. */ -}}
-{{ with .Page }}{{ with index .Params "mdn_url" }}
+{{- /* Attribution for the text from MDN. It is here, outside the page content,
+so that its words are not in the search index of every page. A converted page
+links to its original. The other pages, such as the lists of a section, show
+titles and descriptions from MDN and get a general line. */ -}}
+{{ $mdnURL := "" }}{{ with .Page }}{{ with index .Params "mdn_url" }}{{ $mdnURL = . }}{{ end }}{{ end }}
 <p style="max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; font-size: 0.875rem;">
-  <a href="{{ . }}">{{ $.Page.Title }}</a> by Mozilla Contributors, licensed under
+  {{ if $mdnURL }}
+  <a href="{{ $mdnURL }}">{{ .Page.Title }}</a> by Mozilla Contributors, licensed under
   <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.
   Modified: converted for Sarde, with macros and links simplified and images,
   live samples and compatibility tables removed.
+  This page is under the same license.
+  {{ else }}
+  The documentation on this site is from
+  <a href="https://developer.mozilla.org/">MDN Web Docs</a> by Mozilla Contributors, licensed under
+  <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>, and converted for Sarde.
+  This page is under the same license.
+  {{ end }}
 </p>
-{{ end }}{{ end }}
 <footer class="sarde-footer">
   <div class="sarde-footer-inner">
     {{ if or .Site.Config.Footer.Links .Site.Config.Social }}
