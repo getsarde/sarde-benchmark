@@ -4,11 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       sarde_ref:
-        description: Branch, tag or commit of getsarde/sarde to test
+        description: Branch, tag or commit of getsarde/sarde to build the site with
         default: v1.11.0
+      sections:
+        description: Sections of MDN to convert, separated by commas (empty for all eight)
+        default: javascript,http
       max_pages:
-        description: Maximum number of MDN pages
-        default: "10000"
+        description: Maximum number of MDN pages (0 for no maximum)
+        default: "0"
 
 concurrency:
   group: pages
@@ -59,8 +62,9 @@ jobs:
 
       - name: Convert the pages
         env:
+          SECTIONS: ${{ inputs.sections }}
           MAX_PAGES: ${{ inputs.max_pages }}
-        run: go run ./convert -mdn mdn -max "$MAX_PAGES"
+        run: go run ./convert -mdn mdn -sections "$SECTIONS" -max "$MAX_PAGES"
 
       - name: Build the site
         run: |
@@ -71,6 +75,18 @@ jobs:
         run: |
           node --max-old-space-size=8192 score/score.mjs site/dist | tee score.txt
           { echo '```'; cat score.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Add Pagefind's index, for the comparison page
+        run: |
+          npm ci
+          node compare/build-pagefind.mjs site/dist
+
+      # Searches with the comparison page in a browser. A broken page stops the
+      # deployment.
+      - name: Check the comparison page
+        run: |
+          npx playwright install --with-deps chromium
+          node compare/check.mjs site/dist
 
       - uses: actions/configure-pages@v6
 

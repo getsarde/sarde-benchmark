@@ -3,3 +3,6 @@
 /site/content/*/
 /site/dist/
 /site/.cache/
+
+# The packages of the comparison page.
+/node_modules/

@@ -1,0 +1,9 @@
+# A search box with the results of Lantern and of Pagefind side by side.
+# site/public/js/compare.js fills the element.
+#
+#   :::compare
+#   :::
+name: compare # the same as the file name
+kind: leaf # no Markdown inside
+label: 'Comparison'
+description: 'One search in Lantern and in Pagefind, with the results side by side'

@@ -1,0 +1,14 @@
+{
+  "name": "sarde-benchmark",
+  "private": true,
+  "type": "module",
+  "description": "The comparison page of the site: Pagefind's index of the built pages, and a check of the page in a browser",
+  "scripts": {
+    "pagefind": "node compare/build-pagefind.mjs site/dist",
+    "check": "node compare/check.mjs site/dist"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "pagefind": "1.6.0"
+  }
+}

@@ -2,7 +2,9 @@
 title: Sarde Search Benchmark
 ---
 
-This site tests the search of [Sarde](https://getsarde.github.io/sarde/) on a large amount of real documentation. Press **Ctrl+K** or **Cmd+K** to search it.
+This site shows the search of [Sarde](https://getsarde.github.io/sarde/) on real documentation. Press **Ctrl+K** or **Cmd+K** to search it. The search library is [Lantern](https://github.com/frostybee/lantern), and it runs in the browser.
+
+To see how it does next to another library, [run a search in Lantern and in Pagefind](/compare/) on the same pages.
 
 The pages are converted from [MDN Web Docs](https://developer.mozilla.org/) by Mozilla Contributors and may be out of date. To read the documentation, use MDN. This site is not affiliated with or endorsed by Mozilla or MDN.
 
