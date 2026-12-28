@@ -12,7 +12,7 @@ Start the **Build and deploy** workflow from the **Actions** tab. The search sco
 
 | Input | Default | Description |
 |-------|---------|-------------|
-| `sarde_ref` | `v1.11.0` | Branch, tag or commit of Sarde to build the site with. |
+| `sarde_ref` | `v1.12.0` | Branch, tag or commit of Sarde to build the site with. |
 | `sections` | `javascript,http` | Sections of MDN to convert. Leave empty for all eight. |
 | `max_pages` | `0` | Maximum number of pages. `0` means no maximum. |
 

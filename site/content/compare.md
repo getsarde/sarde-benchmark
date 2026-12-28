@@ -30,7 +30,7 @@ Neither library has settings for this site. Lantern's ranking was tuned with lis
 
 A test in December 2026 ran 65 searches on these pages, each with a page that answers it, chosen before the test. None of the 65 was used to tune Lantern.
 
-| Measure | Lantern 0.5.0 | Pagefind 1.6.0 |
+| Measure | Lantern 0.6.0 | Pagefind 1.6.0 |
 |---------|---------------|----------------|
 | Expected page listed first | 43 of 65 | 31 of 65 |
 | Expected page in the first five | 57 of 65 | 51 of 65 |
